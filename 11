@@ -1,1 +1,8 @@
 
+Продолжи /tdd-change execs-7332-send-for-reconciliation-closed-only. Первый RED принят. Выполни GREEN первого цикла: пункты 1.1–1.2 и раздел 3 tasks.md.
+
+1. В RequestsService.sendMail после проверки исполнителя и до чтения продуктовых сделок через Rates проверь статус карточки из текущего ответа DEXE. При status != CLOSED бросай UnprocessableEntityException с errorCode = "ERR_REQUEST_SEND_NOT_CLOSED", errorMessages = listOf("Request status is not CLOSED") и sendNotClosedUI по согласованному эталону.
+2. В двух существующих позитивных unit-тестах явно задай CLOSED, включая оба варианта запроса без сделок. Общий buildRequestByID и тест чужого исполнителя сохрани с DRAFT. Сам подтверждённый RED-тест оставь без изменений.
+3. Запусти тот же адресный тест, затем весь RequestsServiceTest. Запускай Gradle напрямую или с pipefail, чтобы сохранить его фактический код выхода. Верни diff, команды и результаты обоих прогонов.
+
+На этом остановись. Интеграционные фикстуры, разделы 4–6, полный регресс и коммит — за пределами этой партии.
